@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://munis.ws.uz/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="Munis1212Service" targetNamespace="http://munis.ws.uz/">
+  <wsdl:documentation>Munis billing supplier 1212, payment type 01. APP_NUM is required, PINFL_INN is optional.</wsdl:documentation>
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://munis.ws.uz/" targetNamespace="http://munis.ws.uz/" version="1.0">
+
+  <xs:element name="getSubject" type="tns:getSubject"/>
+
+  <xs:element name="getSubjectResponse" type="tns:getSubjectResponse"/>
+
+  <xs:element name="receivePayment" type="tns:receivePayment"/>
+
+  <xs:element name="receivePaymentResponse" type="tns:receivePaymentResponse"/>
+
+  <xs:complexType name="getSubject">
+    <xs:sequence>
+      <xs:element form="qualified" minOccurs="0" name="settlement" type="tns:settlement"/>
+      <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="subject" type="tns:subjectinfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="settlement">
+    <xs:sequence>
+      <xs:element form="qualified" name="supplier" type="xs:string"/>
+      <xs:element form="qualified" name="code" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="subjectinfo">
+    <xs:sequence>
+      <xs:element form="qualified" name="element" type="xs:string"/>
+      <xs:element form="qualified" name="value" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getSubjectResponse">
+    <xs:sequence>
+      <xs:element form="qualified" minOccurs="0" name="getSubjectResult" type="tns:getSubjectResult"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getSubjectResult">
+    <xs:sequence>
+      <xs:element form="qualified" name="confirm" type="tns:confirm"/>
+      <xs:element form="qualified" name="payee" type="tns:payee"/>
+      <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="infoservice" nillable="true" type="tns:subjectinfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="confirm">
+    <xs:sequence>
+      <xs:element form="qualified" name="code" type="xs:string"/>
+      <xs:element form="qualified" name="message" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="payee">
+    <xs:sequence>
+      <xs:element form="qualified" name="branch" type="xs:string"/>
+      <xs:element form="qualified" name="account" type="xs:string"/>
+      <xs:element form="qualified" name="name" type="xs:string"/>
+      <xs:element form="qualified" name="inn" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="receivePayment">
+    <xs:sequence>
+      <xs:element form="qualified" minOccurs="0" name="payment" type="tns:payment"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="payment">
+    <xs:sequence>
+      <xs:element form="qualified" name="confirm" type="tns:confirm"/>
+      <xs:element form="qualified" name="sysinfo" type="tns:sysinfo"/>
+      <xs:element form="qualified" name="payer" type="tns:payer"/>
+      <xs:element form="qualified" name="payee" type="tns:payee"/>
+      <xs:element form="qualified" name="purpose" type="tns:purpose"/>
+      <xs:element form="qualified" name="amount" type="tns:amount"/>
+      <xs:element form="qualified" name="document" type="tns:document"/>
+      <xs:element form="qualified" name="settlement" type="tns:settlement"/>
+      <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="subject" nillable="true" type="tns:subjectinfo"/>
+      <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="infoservice" nillable="true" type="tns:subjectinfo"/>
+      <xs:element form="qualified" name="dsign" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="sysinfo">
+    <xs:sequence>
+      <xs:element form="qualified" name="data" type="xs:string"/>
+      <xs:element form="qualified" name="time" type="xs:string"/>
+      <xs:element form="qualified" name="bid" type="xs:string"/>
+      <xs:element form="qualified" name="tid" type="xs:string"/>
+      <xs:element form="qualified" name="sid" type="xs:string"/>
+      <xs:element form="qualified" name="hash" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="payer">
+    <xs:sequence>
+      <xs:element form="qualified" name="branch" type="xs:string"/>
+      <xs:element form="qualified" name="account" type="xs:string"/>
+      <xs:element form="qualified" name="name" type="xs:string"/>
+      <xs:element form="qualified" name="inn" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="purpose">
+    <xs:sequence>
+      <xs:element form="qualified" minOccurs="0" name="code" type="xs:string"/>
+      <xs:element form="qualified" minOccurs="0" name="text" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="amount">
+    <xs:sequence>
+      <xs:element form="qualified" name="currency" type="xs:string"/>
+      <xs:element form="qualified" name="value" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="document">
+    <xs:sequence>
+      <xs:element form="qualified" name="doc_n" type="xs:string"/>
+      <xs:element form="qualified" name="doc_d" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="receivePaymentResponse">
+    <xs:sequence>
+      <xs:element form="qualified" minOccurs="0" name="affirm" type="tns:affirm"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="affirm">
+    <xs:sequence>
+      <xs:element form="qualified" name="confirm" type="tns:confirm"/>
+      <xs:element form="qualified" name="statement" type="tns:statement"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="statement">
+    <xs:sequence>
+      <xs:element form="qualified" name="id" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getSubjectResponse">
+    <wsdl:part element="tns:getSubjectResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getSubject">
+    <wsdl:part element="tns:getSubject" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="receivePaymentResponse">
+    <wsdl:part element="tns:receivePaymentResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="receivePayment">
+    <wsdl:part element="tns:receivePayment" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="Munis1212Service">
+    <wsdl:operation name="getSubject">
+      <wsdl:input message="tns:getSubject" name="getSubject">
+    </wsdl:input>
+      <wsdl:output message="tns:getSubjectResponse" name="getSubjectResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="receivePayment">
+      <wsdl:input message="tns:receivePayment" name="receivePayment">
+    </wsdl:input>
+      <wsdl:output message="tns:receivePaymentResponse" name="receivePaymentResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Munis1212ServiceSoapBinding" type="tns:Munis1212Service">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getSubject">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getSubject">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getSubjectResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="receivePayment">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="receivePayment">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="receivePaymentResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Munis1212Service">
+    <wsdl:port binding="tns:Munis1212ServiceSoapBinding" name="Munis1212Port">
+      <soap:address location="http://statmunis.loc/munis"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
