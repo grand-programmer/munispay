@@ -4,8 +4,8 @@ Laravel 13 va PHP 8.3 asosidagi Munis SOAP 1.1 billing xizmati. `1212-Марка
 
 ## Endpoint
 
-- `GET /munis?wsdl` WSDL’ni beradi. SOAP manzili `MUNIS_ENDPOINT_URL` orqali sozlanadi. [WSDL fayli](resources/wsdl/munis.wsdl)
-- `POST /munis` SOAP 1.1 `document/literal` so‘rovini qabul qiladi. Namespace `http://munis.ws.uz/`, `SOAPAction` qiymati bo‘sh.
+- `GET /munis/munis?wsdl` WSDL’ni beradi. SOAP manzili `MUNIS_ENDPOINT_URL` orqali sozlanadi. [WSDL fayli](resources/wsdl/munis.wsdl)
+- `POST /munis/munis` SOAP 1.1 `document/literal` so‘rovini qabul qiladi. Namespace `http://munis.ws.uz/`, `SOAPAction` qiymati bo‘sh.
 - `getSubject` amali `APP_NUM` orqali arizani topadi, berilgan bo‘lsa `PINFL_INN`ni solishtiradi va ariza rekvizitlari bilan qoldiqni qaytaradi.
 - `receivePayment` amali to‘lovni va ariza qoldig‘ini bir tranzaksiyada yozadi. Qisman to‘lov qabul qilinadi. Bir xil bank tranzaksiyasi takrorlanganda `11` kodi qaytadi. Ariza, summa va saqlangan rekvizitlar bir xil bo‘lsa, dastlabki `statement.id` ham qaytariladi.
 
@@ -43,7 +43,7 @@ php artisan munis:db-check
 
 ## Mahalliy ishga tushirish
 
-OSPanel konfiguratsiyasi `statmunis.loc` domenini `public` katalogiga yo‘naltiradi. Mahalliy domen uchun WSDL manzili `http://statmunis.loc/munis?wsdl`. Artisan serveridan foydalanish uchun `MUNIS_ENDPOINT_URL=http://127.0.0.1:8000/munis` qilib, `php artisan serve` buyrug‘ini ishga tushiring.
+OSPanel konfiguratsiyasi `statmunis.loc` domenini `public` katalogiga yo‘naltiradi. Mahalliy domen uchun WSDL manzili `http://statmunis.loc/munis/munis?wsdl`. Artisan serveridan foydalanish uchun `MUNIS_ENDPOINT_URL=http://127.0.0.1:8000/munis/munis` qilib, `php artisan serve` buyrug‘ini ishga tushiring.
 
 Arizalar `STATPDF.APPLICATIONS.APPNUM` orqali topiladi. `PINFL_INN` berilsa, `PIN` yoki `TIN` bilan solishtiriladi. Raqam bir nechta arizaga tegishli bo‘lsa, so‘rovni aniq arizaga bog‘lash uchun identifikator kerak. Summa `STATPDF.APPLICATION_PRICE`dagi faol tariflardan hisoblanadi. To‘lov uchun `STATPDF.APPLICATION_STATUS`dagi faol `4` holati talab qilinadi. `PAYMENT_ID` to‘ldirilgan ariza to‘langan deb olinadi. Munis orqali qabul qilingan summalar `MUNIS_PAYMENTS`dan hisoblanadi.
 

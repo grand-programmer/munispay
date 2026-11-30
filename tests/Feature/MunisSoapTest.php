@@ -73,7 +73,9 @@ class MunisSoapTest extends TestCase
 
     public function test_wsdl_exposes_configured_address_and_sample_operations(): void
     {
-        $response = $this->get('/munis?wsdl')->assertOk();
+        $this->get('/munis?wsdl')->assertNotFound();
+        $this->get('/')->assertRedirect('/munis/munis?wsdl');
+        $response = $this->get('/munis/munis?wsdl')->assertOk();
         $this->assertStringContainsString('location="https://billing.example.test/munis"', $response->getContent());
         $this->assertStringContainsString('name="getSubject"', $response->getContent());
         $this->assertStringContainsString('name="receivePayment"', $response->getContent());
@@ -180,7 +182,7 @@ class MunisSoapTest extends TestCase
             </soap:Envelope>
             XML;
 
-        return $this->call('POST', '/munis', [], [], [], [
+        return $this->call('POST', '/munis/munis', [], [], [], [
             'CONTENT_TYPE' => 'text/xml',
             'HTTP_SOAPACTION' => '""',
             'HTTP_MUNIS_CLIENT_VERIFIED' => '1',

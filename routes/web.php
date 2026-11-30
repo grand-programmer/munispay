@@ -2,4 +2,4 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/munis?wsdl');
+Route::redirect('/', '/munis/munis?wsdl');

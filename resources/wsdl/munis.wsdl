@@ -199,7 +199,7 @@
   </wsdl:binding>
   <wsdl:service name="Munis1212Service">
     <wsdl:port binding="tns:Munis1212ServiceSoapBinding" name="Munis1212Port">
-      <soap:address location="http://statmunis.loc/munis"/>
+      <soap:address location="http://statmunis.loc/munis/munis"/>
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>
